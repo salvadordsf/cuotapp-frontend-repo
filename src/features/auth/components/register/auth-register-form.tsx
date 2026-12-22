@@ -63,7 +63,7 @@ export default function RegisterForm() {
         },
         {
           onSuccess: () => {
-            router.replace("/space");
+            router.replace("/auth/verify-email");
             router.refresh();
           },
           onError: (ctx) => {

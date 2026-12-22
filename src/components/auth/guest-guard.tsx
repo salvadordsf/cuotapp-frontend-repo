@@ -23,9 +23,14 @@ export function GuestGuard({ children }: GuestGuardProps) {
       : "/space";
 
   useEffect(() => {
-    if (!isPending && session) {
-      router.replace(redirect);
+    if (isPending || !session) return;
+
+    if (!session.user.emailVerified) {
+      router.replace("/auth/verify-email");
+      return;
     }
+
+    router.replace(redirect);
   }, [isPending, session, redirect, router]);
 
   if (isPending || session) {

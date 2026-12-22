@@ -22,13 +22,20 @@ export function AuthGuard({ children }: AuthGuardProps) {
     : pathname;
 
   useEffect(() => {
-    if (!isPending && !session) {
+    if (isPending) return;
+
+    if (!session) {
       const redirect = encodeURIComponent(currentUrl);
       router.replace(`/auth/login?redirect=${redirect}`);
+      return;
+    }
+
+    if (!session.user.emailVerified) {
+      router.replace("/auth/verify-email");
     }
   }, [isPending, session, currentUrl, router]);
 
-  if (isPending || !session) {
+  if (isPending || !session || !session.user.emailVerified) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#fafbfc]">
         <Loader2 className="size-7 animate-spin text-blue-600" />
