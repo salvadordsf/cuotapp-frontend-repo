@@ -164,17 +164,12 @@ export default function LoginForm() {
                     Contraseña
                   </Label>
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      toast.info(
-                        "La recuperación de contraseña estará disponible próximamente.",
-                      )
-                    }
+                  <Link
+                    href="/auth/forgot-password"
                     className="text-xs font-semibold text-blue-600 transition hover:text-blue-700 hover:underline"
                   >
                     ¿Olvidaste tu contraseña?
-                  </button>
+                  </Link>
                 </div>
 
                 <div className="relative">
