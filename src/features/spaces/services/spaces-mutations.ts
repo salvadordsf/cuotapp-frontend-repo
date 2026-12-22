@@ -5,7 +5,6 @@ import type {
   IUpdateSpace,
 } from "../schemas/spaces-schema";
 import {
-  addSpaceMember,
   createSpace,
   deleteSpace,
   leaveSpace,
@@ -37,18 +36,18 @@ export const useUpdateSpace = (id: string) => {
   });
 };
 
-export const useAddSpaceMember = (id: string) => {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (data: ISpaceMemberInput) => addSpaceMember(id, data),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: spaceQueryKeys.all });
-      await queryClient.invalidateQueries({
-        queryKey: spaceQueryKeys.detail(id),
-      });
-    },
-  });
-};
+// export const useAddSpaceMember = (id: string) => {
+//   const queryClient = useQueryClient();
+//   return useMutation({
+//     mutationFn: (data: ISpaceMemberInput) => addSpaceMember(id, data),
+//     onSuccess: async () => {
+//       await queryClient.invalidateQueries({ queryKey: spaceQueryKeys.all });
+//       await queryClient.invalidateQueries({
+//         queryKey: spaceQueryKeys.detail(id),
+//       });
+//     },
+//   });
+// };
 
 export const useRemoveSpaceMember = (id: string) => {
   const queryClient = useQueryClient();

@@ -42,16 +42,16 @@ export const updateSpace = async (
   return response.data;
 };
 
-export const addSpaceMember = async (
-  id: string,
-  data: ISpaceMemberInput,
-): Promise<ApiResponse<ISpace>> => {
-  const response = await axiosInstance.post(
-    `${SPACES_ENDPOINT}/${id}/members`,
-    data,
-  );
-  return response.data;
-};
+// export const addSpaceMember = async (
+//   id: string,
+//   data: ISpaceMemberInput,
+// ): Promise<ApiResponse<ISpace>> => {
+//   const response = await axiosInstance.post(
+//     `${SPACES_ENDPOINT}/${id}/members`,
+//     data,
+//   );
+//   return response.data;
+// };
 
 export const removeSpaceMember = async (
   id: string,

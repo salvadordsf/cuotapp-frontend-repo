@@ -6,6 +6,8 @@ import { authClient } from "@/src/lib/auth-client";
 import { ProfileAvatar } from "./profile-avatar";
 import { ProfileInformation } from "./profile-information";
 import { ProfileShareId } from "./profile-share-id";
+import { ReceivedInvitationsSection } from "../../space-invitation/components/received-invitations-section";
+import { BlockedUsersSection } from "../../users/components/blocked-users-section";
 
 export function ProfileContent() {
   const { data: session, isPending } = authClient.useSession();
@@ -121,20 +123,34 @@ export function ProfileContent() {
         <ProfileInformation name={user.name ?? ""} email={user.email ?? ""} />
       </section>
 
-      {/* Identificador para compartir */}
+      {/* Invitaciones recibidas */}
       <section className="space-y-4">
         <div className="space-y-1">
           <h2 className="text-lg font-bold tracking-tight text-slate-950">
-            Compartir cuenta
+            Invitaciones
           </h2>
 
           <p className="text-sm text-slate-500">
-            Utilizá tu identificador para que otras personas puedan encontrarte
-            e invitarte a sus espacios.
+            Administrá las invitaciones que recibiste de otros usuarios.
           </p>
         </div>
 
-        <ProfileShareId userId={user.id} />
+        <ReceivedInvitationsSection />
+      </section>
+
+      {/* Usuarios bloqueados */}
+      <section className="space-y-4">
+        <div className="space-y-1">
+          <h2 className="text-lg font-bold tracking-tight text-slate-950">
+            Privacidad
+          </h2>
+
+          <p className="text-sm text-slate-500">
+            Consultá y administrá los usuarios que bloqueaste.
+          </p>
+        </div>
+
+        <BlockedUsersSection />
       </section>
     </main>
   );

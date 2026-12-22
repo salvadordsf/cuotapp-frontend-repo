@@ -1,12 +1,16 @@
 import { axiosInstance } from "@/src/lib/axios";
 import type { ApiResponse } from "@/src/types/response.types";
-import type { IBlockedUser, IUser, IUserBlock } from "../types/user.types";
+import type {
+  IBlockedUser,
+  IUserBlock,
+  IUserSearchResult,
+} from "../types/user.types";
 
 const USERS_ENDPOINT = "/user";
 
 export const searchUsers = async (
   search: string,
-): Promise<ApiResponse<IUser[]>> => {
+): Promise<ApiResponse<IUserSearchResult[]>> => {
   const response = await axiosInstance.get(USERS_ENDPOINT, {
     params: { search },
   });

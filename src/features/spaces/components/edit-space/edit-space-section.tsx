@@ -6,6 +6,8 @@ import { EditSpaceNameForm } from "./edit-space-name-form";
 import { AddSpaceMemberForm } from "./add-space-member-form";
 import { SpaceMembers } from "./space-members";
 
+import { SentInvitationsSection } from "@/src/features/space-invitation/components/sent-invitations-section";
+
 interface EditSpaceSectionProps {
   space: ISpace;
 }
@@ -27,6 +29,8 @@ export function EditSpaceSection({ space }: EditSpaceSectionProps) {
         <EditSpaceNameForm space={space} />
         <AddSpaceMemberForm spaceId={space.id} />
       </div>
+
+      <SentInvitationsSection spaceId={space.id} />
 
       <SpaceMembers space={space} />
     </section>

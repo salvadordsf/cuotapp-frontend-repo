@@ -1,7 +1,9 @@
 "use client";
 
 import { Layers3 } from "lucide-react";
+
 import { SpacesGrid } from "./spaces-grid";
+import { ReceivedInvitationsSection } from "@/src/features/space-invitation/components/received-invitations-section";
 
 export function SpacesPage() {
   return (
@@ -24,7 +26,10 @@ export function SpacesPage() {
         </div>
       </header>
 
-      <SpacesGrid />
+      <div className="space-y-6">
+        <ReceivedInvitationsSection />
+        <SpacesGrid />
+      </div>
     </main>
   );
 }
